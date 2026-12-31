@@ -1,0 +1,22 @@
+soc id: 498
+qnn-net-run pid:32
+qnn-net-run build version: v2.37.1.250807093845_124904
+qnn-net-run log level is : QNN_LOG_LEVEL_ERROR
+ <W> Initializing HtpProvider
+Processing inference input(s):
+../data/test/crop/ILSVRC2012_val_00003441.raw
+../data/test/crop/ILSVRC2012_val_00008465.raw
+../data/test/crop/ILSVRC2012_val_00010218.raw
+../data/test/crop/ILSVRC2012_val_00044076.raw
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.37.1/point_release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.4.0/ipc/fastrpc/rpcmem/src/rpcmem_android.c:38:dummy call to rpcmem_init, rpcmem APIs will be used from libxdsprpc
+Creating context from binary file: ./resnet50_aimet_quantized_6490.bin
+Executing Graphs
+Finished Executing Graphs
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.37.1/point_release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.4.0/ipc/fastrpc/rpcmem/src/rpcmem_android.c:42:dummy call to rpcmem_deinit, rpcmem APIs will be used from libxdsprpc
+qnn-net-run exit=0
+=== classifications ===
+Classification results
+../data/test/crop/ILSVRC2012_val_00003441.raw 21.644295 402 acoustic guitar
+../data/test/crop/ILSVRC2012_val_00008465.raw 22.483221 927 trifle
+../data/test/crop/ILSVRC2012_val_00010218.raw 12.248322 281 tabby
+../data/test/crop/ILSVRC2012_val_00044076.raw 18.456375 376 proboscis monkey

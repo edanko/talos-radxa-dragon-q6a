@@ -1,0 +1,44 @@
+node: 192.168.1.101
+kernel: 7.3.10-talos   uptime: 246.80s
+
+[ kernel ]
+  ok    efivars patch: Talos init passed the efivarfs mount (7.3.10-talos)
+  ok    modules.builtin is ours (nvme.ko listed as built-in)
+  note  tainted=512 (no unsigned modules; other bits are informational)
+  ok    efi_pstore: no unsigned-load message
+  ok    socinfo: soc0 id=498 (QCS6490) -- QNN can identify the SoC
+  ok    socinfo: id is an alias of soc_id (498)
+
+[ CPU frequency scaling ]
+  ok    cpufreq: registered; cpu0 at 1516800 kHz, governor schedutil
+        available:  1958400  kHz (min max)
+  ok    cpufreq: no deferred-probe for 18591000.cpufreq
+
+[ GPU ]
+  ok    GPU cooling: no registration error
+  ok    GPU cooling device present in thermal zone list
+  ok    Adreno devfreq: 315 MHz
+
+[ DSP / NPU ]
+  ok    adsp: running (qcom/qcs6490/radxa/dragon-q6a/adsp.mbn)
+  ok    cdsp: running (qcom/qcs6490/radxa/dragon-q6a/cdsp.mbn)
+  ok    /dev/fastrpc-adsp present
+  ok    /dev/fastrpc-cdsp present
+  ok    /dev/fastrpc-cdsp-secure present
+  ok    CDSP fastrpc: remote heap wired
+  ok    ADSP fastrpc: remote heap wired
+  ok    remote heap node is shared-dma-pool (live DTB = ours)
+  ok    CDSP compute sessions: 12/12 compute-cb devices registered
+
+[ network / storage ]
+  ok    r8169: firmware rtl8168h-2.fw loads
+  ok    /sys/block/nvme0n1: 128 GB
+  note  /sys/block/mmcblk1 absent (no microSD inserted; NVMe boot does not need it)
+  ok    network: bond0 192.168.1.101
+
+[ known-benign ]
+  psci: failed to set PC mode  — harmless (firmware PSCI 0.2 lacks PC mode)
+  DP pixel clk rcg WARN      — cosmetic; upstream RA620 link-training bug, no fix to apply
+  BTF -22 for base modules   — Talos' own .ko vs our config; affects eBPF CO-RE only
+
+passed=23 failed=0

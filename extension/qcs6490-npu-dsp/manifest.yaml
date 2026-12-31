@@ -1,0 +1,20 @@
+version: v1alpha1
+metadata:
+  name: qcs6490-npu-dsp
+  version: "0.1.0"
+  author: Talos Q6A project
+  description: |
+    This system extension provides the Qualcomm QCS6490 (SC7280 / Kodiak)
+    ADSP and CDSP remoteproc firmware, the GPU shader/zap firmware, and the
+    matching kernel modules (qcom_q6v5_pas, qcom_q6v5, fastrpc, ...) that
+    enable the Hexagon NPU / DSP complex on the Radxa Dragon Q6A.
+
+    The firmware paths match exactly what the board device tree requests:
+      qcom/qcs6490/radxa/dragon-q6a/adsp.mbn
+      qcom/qcs6490/radxa/dragon-q6a/cdsp.mbn
+
+    The kernel modules are built from the same kernel tree as the image, so
+    their module version CRCs match the running kernel.
+  compatibility:
+    talos:
+      version: ">= v1.14.0"

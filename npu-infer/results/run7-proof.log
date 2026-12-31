@@ -1,0 +1,11 @@
+=== which DSP device does the run open? ===
+      1 /dev/fastrpc-adsp
+      1 /dev/fastrpc-adsp-secure
+      3 /dev/fastrpc-cdsp-secure
+=== skel pushed to the DSP? ===
+      3 fastrpc_shell_unsigned_3
+      5 libQnnHtpV68Skel.so
+=== timing (3 runs) ===
+run 1: 277 ms for 4 images
+run 2: 183 ms for 4 images
+run 3: 256 ms for 4 images

@@ -1,0 +1,7 @@
+=== run under strace, capture sysfs/proc/dev opens + ENOENTs ===
+syscalls captured: 15
+--- opens under /sys /proc /dev ---
+      1 "/sys/devices/system/soc/soc0/id"
+--- ENOENT (wanted, not found) ---
+"/sys/devices/system/soc/soc0/id"
+--- ioctl on fastrpc ---

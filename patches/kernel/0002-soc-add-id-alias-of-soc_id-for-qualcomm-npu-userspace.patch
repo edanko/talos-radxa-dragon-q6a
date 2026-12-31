@@ -1,0 +1,43 @@
+--- a/drivers/base/soc.c
++++ b/drivers/base/soc.c
+@@ -37,6 +37,14 @@
+ static DEVICE_ATTR(family,		0444, soc_info_show,  NULL);
+ static DEVICE_ATTR(serial_number,	0444, soc_info_show,  NULL);
+ static DEVICE_ATTR(soc_id,		0444, soc_info_show,  NULL);
++/*
++ * Qualcomm's downstream kernels expose the numeric SoC ID as `id`. The
++ * proprietary QNN/HTP runtime (used for NPU inference on QCS6490 etc.) reads
++ * /sys/devices/system/soc/soc0/id and aborts with "No Snapdragon SOC
++ * detected" when it is absent. Provide it as an alias of soc_id so vendor
++ * userspace works on mainline; same value, no new information.
++ */
++static DEVICE_ATTR(id,			0444, soc_info_show,  NULL);
+ static DEVICE_ATTR(revision,		0444, soc_info_show,  NULL);
+ 
+ struct device *soc_device_to_device(struct soc_device *soc_dev)
+@@ -61,6 +69,8 @@
+ 		return attr->mode;
+ 	if ((attr == &dev_attr_soc_id.attr) && soc_dev->attr->soc_id)
+ 		return attr->mode;
++	if ((attr == &dev_attr_id.attr) && soc_dev->attr->soc_id)
++		return attr->mode;
+ 
+ 	/* Unknown or unfilled attribute */
+ 	return 0;
+@@ -80,7 +90,7 @@
+ 		output = soc_dev->attr->revision;
+ 	else if (attr == &dev_attr_serial_number)
+ 		output = soc_dev->attr->serial_number;
+-	else if (attr == &dev_attr_soc_id)
++	else if (attr == &dev_attr_soc_id || attr == &dev_attr_id)
+ 		output = soc_dev->attr->soc_id;
+ 	else
+ 		return -EINVAL;
+@@ -93,6 +103,7 @@
+ 	&dev_attr_family.attr,
+ 	&dev_attr_serial_number.attr,
+ 	&dev_attr_soc_id.attr,
++	&dev_attr_id.attr,
+ 	&dev_attr_revision.attr,
+ 	NULL,
+ };

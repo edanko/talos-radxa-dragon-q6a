@@ -1,0 +1,57 @@
+=== environment (what libfastrpc sees) ===
+ADSP_LIBRARY_PATH=/usr/lib/dsp/cdsp:/usr/lib/rfsa/adsp:/usr/lib/dsp/adsp
+crw-------. 1 root root 10, 264 Jan  1  1970 /dev/fastrpc-adsp
+crw-------. 1 root root 10, 263 Jan  1  1970 /dev/fastrpc-cdsp
+crw-------. 1 root root 10, 262 Jan  1  1970 /dev/fastrpc-cdsp-secure
+=== remoteproc state ===
+adsp: running
+cdsp: running
+=== live DTB: is the remote heap wired? ===
+heap compatible: ABSENT (firmware DTB)
+#address-cells #size-cells compatible compute-cb@1 compute-cb@11 compute-cb@12 compute-cb@13 compute-cb@14 compute-cb@2 compute-cb@3 compute-cb@4 compute-cb@5 compute-cb@6 compute-cb@7 compute-cb@8 label name qcom,glink-channels qcom,non-secure-domain 
+
+=== fastrpc_test -d 3 -U 1 -t linux -a v68 (CDSP, unsigned PD) ===
+Error occurred with selector MEM (id: 1): -2147482112
+
+Allocate 4000 bytes from ION heap
+Creating sequence of numbers from 0 to 999
+Compute sum on domain 3
+
+Call calculator_sum on the DSP
+Sum = 499500
+
+Call calculator_max on the DSP
+Max value = 999
+[PASS] libcalculator.so
+
+
+Demonstrating FARF run-time logging
+
+hap_example function PASSED
+Please look at the mini-dm logs or the adb logcat logs for DSP output
+ERROR 0x80000600: Unable to create FastRPC session on domain 3
+
+hap_example function FAILED
+Please look at the mini-dm logs or the adb logcat logs for DSP output
+
+Demonstrating HAP_perf.h APIs
+
+hap_example function PASSED
+Please look at the mini-dm logs or the adb logcat logs for DSP output
+[FAIL] libhap_example.so (error code: 0x80000600)
+
+Test PASSED
+Please look at the mini-dm logs or the adb logcat logs for DSP output
+[PASS] libmultithreading.so
+
+
+========================================
+Test Summary:
+  Total tests run:    3
+  Passed:             2
+  Failed:             1
+  Skipped:            0
+========================================
+
+RESULT: 1 test(s) FAILED
+EXIT=1

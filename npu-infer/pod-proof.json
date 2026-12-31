@@ -1,0 +1,64 @@
+{
+ "apiVersion": "v1",
+ "kind": "Pod",
+ "metadata": {
+  "name": "npu-proof"
+ },
+ "spec": {
+  "restartPolicy": "Never",
+  "tolerations": [
+   {
+    "key": "node-role.kubernetes.io/control-plane",
+    "effect": "NoSchedule"
+   }
+  ],
+  "nodeSelector": {
+   "kubernetes.io/os": "linux",
+   "kubernetes.io/arch": "arm64"
+  },
+  "containers": [
+   {
+    "name": "t",
+    "image": "192.168.1.217:5006/npu-infer:q6a",
+    "command": [
+     "/bin/sh",
+     "-c"
+    ],
+    "securityContext": {
+     "privileged": true
+    },
+    "volumeMounts": [
+     {
+      "name": "dev",
+      "mountPath": "/dev"
+     },
+     {
+      "name": "sys",
+      "mountPath": "/sys",
+      "readOnly": true
+     }
+    ],
+    "args": [
+     "\n[ -f /sys/devices/system/soc/soc0/id ] || { mkdir -p /run/o; mount --bind /sys/devices/system /run/o 2>/dev/null; mount -t tmpfs tmpfs /sys/devices/system 2>/dev/null; for x in /run/o/*; do ln -s \"$x\" \"/sys/devices/system/$(basename $x)\" 2>/dev/null; done; mkdir -p /sys/devices/system/soc/soc0; for a in id soc_id machine family revision sku; do v=$(cat /sys/devices/soc0/$a 2>/dev/null) && echo \"$v\" > /sys/devices/system/soc/soc0/$a 2>/dev/null; done; }\ncd /resnet50_qairt/6490\necho \"=== which DSP device does the run open? ===\"\nstrace -f -e trace=openat,ioctl -o /tmp/p.txt ./qnn-net-run --backend ./libQnnHtp.so --retrieve_context ./resnet50_aimet_quantized_6490.bin --input_list ./test_list.txt --output_dir /tmp/o2 >/dev/null 2>&1\ngrep -oE '/dev/[a-z0-9-]*(dsp|rpc)[a-z0-9-]*' /tmp/p.txt | sort | uniq -c\necho \"=== skel pushed to the DSP? ===\"\ngrep -oE 'libQnnHtpV68Skel\\.so|fastrpc_shell[a-z0-9_]*' /tmp/p.txt | sort | uniq -c\necho \"=== timing (3 runs) ===\"\nfor i in 1 2 3; do s=$(date +%s%N); ./qnn-net-run --backend ./libQnnHtp.so --retrieve_context ./resnet50_aimet_quantized_6490.bin --input_list ./test_list.txt --output_dir /tmp/o3 >/dev/null 2>&1; e=$(date +%s%N); echo \"run $i: $(( (e-s)/1000000 )) ms for 4 images\"; done\n"
+    ]
+   }
+  ],
+  "volumes": [
+   {
+    "name": "dev",
+    "hostPath": {
+     "path": "/dev",
+     "type": "Directory"
+    }
+   },
+   {
+    "name": "sys",
+    "hostPath": {
+     "path": "/sys",
+     "type": "Directory"
+    }
+   }
+  ],
+  "automountServiceAccountToken": false
+ }
+}

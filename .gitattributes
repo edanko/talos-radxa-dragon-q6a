@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.patch text eol=lf
+*.sh text eol=lf
+*.raw binary
+*.zst binary
+# Kernel patch context lines and raw serial/QEMU logs preserve whitespace.
+*.patch -whitespace
+*.log -whitespace

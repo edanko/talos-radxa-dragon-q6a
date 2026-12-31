@@ -1,0 +1,37 @@
+=== loader resolves libcdsprpc.so? ===
+	libcdsprpc.so.1 (libc6,AArch64) => /usr/local/lib/libcdsprpc.so.1
+	libadsprpc.so.1 (libc6,AArch64) => /usr/local/lib/libadsprpc.so.1
+	libadsprpc.so (libc6,AArch64) => /usr/local/lib/libadsprpc.so
+=== run ResNet50 on HTP ===
+qnn-net-run pid:10
+qnn-net-run build version: v2.37.1.250807093845_124904
+qnn-net-run log level is : QNN_LOG_LEVEL_ERROR
+ <W> Initializing HtpProvider
+ <E> No Snapdragon SOC detected
+ <E> No Snapdragon SOC detected
+ <E> Failed to init router
+ <E> Singleton ptr initialize failed
+Processing inference input(s):
+../data/test/crop/ILSVRC2012_val_00003441.raw
+../data/test/crop/ILSVRC2012_val_00008465.raw
+../data/test/crop/ILSVRC2012_val_00010218.raw
+../data/test/crop/ILSVRC2012_val_00044076.raw
+     4.3ms [ ERROR ]  <E> No Snapdragon SOC detected
+
+     4.3ms [ ERROR ]  <E> No Snapdragon SOC detected
+
+     4.3ms [ ERROR ]  <E> Failed to init router
+
+     4.3ms [ ERROR ]  <E> failed sg_htpSingletonProvider initialize: 4000
+
+     4.3ms [ ERROR ]  <E> No Snapdragon SOC detected
+
+     4.3ms [ ERROR ]  <E> No Snapdragon SOC detected
+
+     4.3ms [ ERROR ]  <E> Failed to init router
+
+     4.3ms [ ERROR ]  <E> Failed to initialize provider
+
+     4.4ms [ ERROR ] Could not initialize backend
+Backend Initialization failure
+qnn-net-run exit=10

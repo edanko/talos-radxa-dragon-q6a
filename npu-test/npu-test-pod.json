@@ -1,0 +1,63 @@
+{
+ "apiVersion": "v1",
+ "kind": "Pod",
+ "metadata": {
+  "name": "npu-test"
+ },
+ "spec": {
+  "restartPolicy": "Never",
+  "tolerations": [
+   {
+    "key": "node-role.kubernetes.io/control-plane",
+    "effect": "NoSchedule"
+   }
+  ],
+  "nodeSelector": {
+   "kubernetes.io/os": "linux",
+   "kubernetes.io/arch": "arm64"
+  },
+  "containers": [
+   {
+    "name": "t",
+    "image": "192.168.1.217:5006/npu-test:q6a",
+    "command": [
+     "sh",
+     "-c"
+    ],
+    "args": [
+     "\necho \"=== environment (what libfastrpc sees) ===\"\necho \"ADSP_LIBRARY_PATH=$ADSP_LIBRARY_PATH\"\nls -la /dev/fastrpc-* 2>&1\necho \"=== remoteproc state ===\"\nfor r in /sys/class/remoteproc/remoteproc*; do echo \"$(cat $r/name): $(cat $r/state)\"; done\necho \"=== live DTB: is the remote heap wired? ===\"\ngrep -c shared-dma-pool /sys/firmware/devicetree/base/reserved-memory/adsp-rpc-remote-heap*/compatible 2>/dev/null || echo \"heap compatible: ABSENT (firmware DTB)\"\nls /sys/firmware/devicetree/base/soc*/remoteproc@a300000/glink-edge/fastrpc/ 2>/dev/null | tr '\\n' ' '; echo\necho\necho \"=== fastrpc_test -d 3 -U 1 -t linux -a v68 (CDSP, unsigned PD) ===\"\nfastrpc_test -d 3 -U 1 -t linux -a v68 2>&1\necho \"EXIT=$?\"\n"
+    ],
+    "securityContext": {
+     "privileged": true
+    },
+    "volumeMounts": [
+     {
+      "name": "dev",
+      "mountPath": "/dev"
+     },
+     {
+      "name": "sys",
+      "mountPath": "/sys",
+      "readOnly": true
+     }
+    ]
+   }
+  ],
+  "volumes": [
+   {
+    "name": "dev",
+    "hostPath": {
+     "path": "/dev",
+     "type": "Directory"
+    }
+   },
+   {
+    "name": "sys",
+    "hostPath": {
+     "path": "/sys",
+     "type": "Directory"
+    }
+   }
+  ]
+ }
+}

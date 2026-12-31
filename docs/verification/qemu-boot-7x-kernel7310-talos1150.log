@@ -1,0 +1,856 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+[    0.000000] Linux version 7.3.10-talos (egor@ms-a1) (clang version 23.1.7, LLD 23.1.7) #1 SMP PREEMPT_DYNAMIC Wed Dec 30 23:28:12 MSK 2026
+[    0.000000] KASLR enabled
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0xbf9ecc00-0xbf9f21ff]
+[    0.000000] cma: Reserved 16 MiB at 0x00000000be800000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000]   Device   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] percpu: Embedded 58 pages/cpu s111640 r8192 d117736 u237568
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Spectre-v2
+[    0.000000] CPU features: detected: Spectre-v3a
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[    0.000000] CPU features: detected: ARM erratum 1742098
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: module_blacklist=efi_pstore talos.platform=metal console=ttyAMA0 slab_nomerge pti=on consoleblank=0 printk.devkmsg=on selinux=1 proc_mem.force_override=never clk_ignore_unused pd_ignore_unused
+[    0.000000] Unknown kernel command line parameters "pti=on selinux=1", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 262144 + 1114112 = 1376256 bytes
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 2MB
+[    0.000000] software IO TLB: area num 1.
+[    0.000000] software IO TLB: mapped [mem 0x00000000bc400000-0x00000000bc600000] (2MB)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 524288
+[    0.000000] Policy zone: DMA
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] allocated 4194304 bytes of page_ext
+[    0.000000] ftrace: allocating 93504 entries in 366 pages
+[    0.000000] ftrace: allocated 366 pages with 6 groups
+[    0.000000] Dynamic Preempt: lazy
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4096 to nr_cpu_ids=1.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] RCU Tasks Rude: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000034] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.001781] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.007033] Console: colour dummy device 80x25
+[    0.008413] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.008512] pid_max: default: 32768 minimum: 301
+[    0.010475] Yama: becoming mindful.
+[    0.010591] SELinux:  Initializing.
+[    0.011622] LSM support for eBPF active
+[    0.011760] landlock: Up and running.
+[    0.012735] VFS: Disk quotas dquot_6.6.0
+[    0.012815] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.012964] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.013630] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.017837] VFS: Finished mounting rootfs on nullfs
+[    0.040783] rcu: Hierarchical SRCU implementation.
+[    0.040829] rcu: 	Max phase no-delay instances is 1000.
+[    0.043949] EFI services will not be available.
+[    0.044253] smp: Bringing up secondary CPUs ...
+[    0.044649] smp: Brought up 1 node, 1 CPU
+[    0.044662] SMP: Total of 1 processors activated.
+[    0.044679] CPU: All CPU(s) started at EL1
+[    0.044837] CPU features: detected: 32-bit EL0 Support
+[    0.044846] CPU features: detected: 32-bit EL1 Support
+[    0.044876] CPU features: detected: CRC32 instructions
+[    0.044998] CPU features: detected: PMUv3
+[    0.051959] alternatives: applying system-wide alternatives
+[    0.055780] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[    0.066553] Memory: 1844212K/2097152K available (34880K kernel code, 7634K rwdata, 22404K rodata, 4160K init, 9920K bss, 225256K reserved, 16384K cma-reserved)
+[    0.083969] devtmpfs: initialized
+[    0.099522] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    0.099985] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.101949] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.101976] 0 pages in range for non-PLT usage
+[    0.102025] 504464 pages in range for PLT usage
+[    0.109723] DMI: not present or invalid.
+[    0.118340] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.125133] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.125390] audit: initializing netlink subsys (disabled)
+[    0.128565] audit: type=2000 audit(0.116:1): state=initialized audit_enabled=0 res=1
+[    0.184520] thermal_sys: Registered thermal governor 'step_wise'
+[    0.184577] thermal_sys: Registered thermal governor 'user_space'
+[    0.184967] cpuidle: using governor ladder
+[    0.185045] cpuidle: using governor menu
+[    0.186138] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.186482] ASID allocator initialised with 32768 entries
+[    0.189460] Serial: AMBA PL011 UART driver
+[    0.212592] 9000000.pl011: ttyAMA0 MMIO:0x0000000009000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.213502] printk: console [ttyAMA0] enabled
+[    0.238861] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.247286] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.247335] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.247338] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.247343] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.247346] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.247350] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.247353] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.261071] ACPI: Interpreter disabled.
+[    0.265449] iommu: Default domain type: Translated
+[    0.265500] iommu: DMA domain TLB invalidation policy: lazy mode
+[    0.269771] SCSI subsystem initialized
+[    0.272836] usbcore: registered new interface driver usbfs
+[    0.272981] usbcore: registered new interface driver hub
+[    0.273052] usbcore: registered new device driver usb
+[    0.274051] pps_core: LinuxPPS API ver. 1 registered
+[    0.274059] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.274086] PTP clock support registered
+[    0.284212] EDAC MC: Ver: 3.0.0
+[    0.285051] scmi_core: SCMI protocol bus registered
+[    0.292518] NetLabel: Initializing
+[    0.292532] NetLabel:  domain hash size = 128
+[    0.292538] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.292945] NetLabel:  unlabeled traffic allowed by default
+[    0.304475] vgaarb: loaded
+[    0.307268] clocksource: Switched to clocksource arch_sys_counter
+[    0.311876] netfs: FS-Cache loaded
+[    0.312662] pnp: PnP ACPI: disabled
+[    0.339876] NET: Registered PF_INET protocol family
+[    0.340581] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.345166] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.345333] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.345663] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.345810] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.346577] MPTCP token hash table entries: 2048 (order: 4, 49152 bytes, linear)
+[    0.346754] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.355847] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.358058] RPC: Registered named UNIX socket transport module.
+[    0.358084] RPC: Registered udp transport module.
+[    0.358089] RPC: Registered tcp transport module.
+[    0.358093] RPC: Registered tcp-with-tls transport module.
+[    0.358097] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.358148] NET: Registered PF_XDP protocol family
+[    0.358251] PCI: CLS 0 bytes, default 64
+[    0.361341] Trying to unpack rootfs image as initramfs...
+[    0.376201] kvm [1]: HYP mode not available
+[    0.381185] Initialise system trusted keyrings
+[    0.381840] Key type blacklist registered
+[    0.382531] workingset: timestamp_bits=40 (anon: 35) max_order=19 bucket_order=0 (anon: 0)
+[    0.385302] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.404134] NFS: Registering the id_resolver key type
+[    0.404424] Key type id_resolver registered
+[    0.404441] Key type id_legacy registered
+[    0.404752] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.404930] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.415249] Key type cifs.spnego registered
+[    0.415323] Key type cifs.idmap registered
+[    0.419689] fuse: init (API version 7.46)
+[    0.420813] SGI XFS with ACLs, security attributes, scrub, repair, quota, no debug enabled
+[    0.441075] ceph: loaded (mds proto 32)
+[    0.451696] integrity: Platform Keyring initialized
+[    0.455385] cryptd: max_cpu_qlen set to 1000
+[    0.496727] Key type asymmetric registered
+[    0.496822] Asymmetric key parser 'x509' registered
+[    0.497151] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 240)
+[    0.515580] io scheduler mq-deadline registered
+[    0.515659] io scheduler kyber registered
+[    0.515864] io scheduler bfq registered
+[    0.580615] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
+[    0.583776] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.588887] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    0.589282] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    0.589554] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    0.589572] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    0.589975] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.590281] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.607478] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    0.607771] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.607825] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.607842] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    0.607848] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    0.608640] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.611730] pci 0000:00:01.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    0.611868] pci 0000:00:01.0: BAR 0 [io  0x0000-0x001f]
+[    0.611891] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    0.611905] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    0.611951] pci 0000:00:01.0: ROM [mem 0x00000000-0x0003ffff pref]
+[    0.613452] pci 0000:00:01.0: ROM [mem 0x10000000-0x1003ffff pref]: assigned
+[    0.613557] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[    0.613633] pci 0000:00:01.0: BAR 1 [mem 0x10040000-0x10040fff]: assigned
+[    0.613650] pci 0000:00:01.0: BAR 0 [io  0x1000-0x101f]: assigned
+[    0.613803] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.613814] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[    0.613819] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[    0.632574] IPMI message handler: version 39.2
+[    0.632668] ipmi device interface
+[    0.633561] IPMI poweroff: Copyright (C) 2004 MontaVista Software - IPMI Powerdown via sys_reboot
+[    0.727357] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.734114] Serial: AMBA driver
+[    0.735028] msm_serial: driver initialized
+[    0.752108] SuperH (H)SCI(F) driver initialized
+[    0.830110] brd: module loaded
+[    0.868336] loop: module loaded
+[    0.869970] rbd: loaded (major 253)
+[    0.872666] Loading iSCSI transport class v2.0-870.
+[    0.873755] alua: device handler registered
+[    0.873933] iscsi: registered transport (tcp)
+[    0.920541] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[    0.920624] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[    0.943622] tun: Universal TUN/TAP device driver, 1.6
+[    0.946581] PPP generic driver version 2.4.2
+[    0.963153] pegasus: Pegasus/Pegasus II USB Ethernet driver
+[    0.963289] usbcore: registered new interface driver pegasus
+[    0.963354] usbcore: registered new interface driver rtl8150
+[    0.963409] usbcore: registered new interface driver lan78xx
+[    0.966750] usbcore: registered new interface driver usb-storage
+[    0.966962] usbcore: registered new interface driver mdc800
+[    0.966980] mdc800: v0.7.5 (30/10/2000):USB Driver for Mustek MDC800 Digital Camera
+[    0.967043] usbcore: registered new interface driver microtekX6
+[    0.968344] usbcore: registered new interface driver usbserial_generic
+[    0.968449] usbserial: USB Serial support registered for generic
+[    0.968554] usbcore: registered new interface driver adutux
+[    0.968613] usbcore: registered new interface driver appledisplay
+[    0.968681] usbcore: registered new interface driver cypress_cy7c63
+[    0.968738] usbcore: registered new interface driver cytherm
+[    0.968792] usbcore: registered new interface driver emi26 - firmware loader
+[    0.968844] usbcore: registered new interface driver emi62 - firmware loader
+[    0.968925] usbcore: registered new interface driver idmouse
+[    0.968981] usbcore: registered new interface driver iowarrior
+[    0.969053] usbcore: registered new interface driver isight_firmware
+[    0.969106] usbcore: registered new interface driver usblcd
+[    0.969164] usbcore: registered new interface driver ldusb
+[    0.969226] usbcore: registered new interface driver legousbtower
+[    0.969279] usbcore: registered new interface driver usbtest
+[    0.969333] usbcore: registered new interface driver usb_ehset_test
+[    0.969390] usbcore: registered new interface driver trancevibrator
+[    0.969446] usbcore: registered new interface driver usbsevseg
+[    0.969499] usbcore: registered new interface driver yurex
+[    0.969925] usbcore: registered new interface driver chaoskey
+[    0.969981] usbcore: registered new interface driver lvs
+[    0.989404] vhci_hcd vhci_hcd.0: USB/IP Virtual Host Controller
+[    0.989540] vhci_hcd vhci_hcd.0: new USB bus registered, assigned bus number 1
+[    0.990003] vhci_hcd vhci_hcd.0: created sysfs vhci_hcd.0
+[    1.009668] hub 1-0:1.0: USB hub found
+[    1.010018] hub 1-0:1.0: 8 ports detected
+[    1.013256] vhci_hcd vhci_hcd.0: USB/IP Virtual Host Controller
+[    1.013280] vhci_hcd vhci_hcd.0: new USB bus registered, assigned bus number 2
+[    1.023408] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    1.027788] hub 2-0:1.0: USB hub found
+[    1.027885] hub 2-0:1.0: 8 ports detected
+[    1.029170] usbcore: registered new device driver usbip-host
+[    1.032333] mousedev: PS/2 mouse device common for all mice
+[    1.047858] rtc-pl031 9010000.pl031: registered as rtc0
+[    1.048936] rtc-pl031 9010000.pl031: setting system clock to 2026-12-30T20:30:38 UTC (1798662638)
+[    1.050300] i2c_dev: i2c /dev entries driver
+[    1.079226] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    1.088195] No iBFT detected.
+[    1.109506] hid: raw HID events driver (C) Jiri Kosina
+[    1.109993] usbcore: registered new interface driver usbhid
+[    1.110015] usbhid: USB HID core driver
+[    1.127797] Key type turris-signing-key registered
+[    1.134461] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[    1.145686] GACT probability NOT on
+[    1.145802] Mirror/redirect action on
+[    1.145972] Simple TC action Loaded
+[    1.155468] u32 classifier
+[    1.155491]     input device check on
+[    1.155494]     Actions configured
+[    1.157570] The pptp conntrack helper is scheduled for removal.
+[    1.157570] Please contact the netfilter-devel mailing list if you still need this.
+[    1.168213] The DCCP match is deprecated and scheduled to be removed in 2027.
+[    1.168213] Please contact the netfilter-devel mailing list or update your iptables rules
+[    1.168887] xt_time: kernel timezone is -0000
+[    1.169529] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    1.179822] gre: GRE over IPv4 demultiplexer driver
+[    1.181154] Initializing XFRM netlink socket
+[    1.181510] NET: Registered PF_INET6 protocol family
+[    1.201741] Segment Routing with IPv6
+[    1.201918] In-situ OAM (IOAM) with IPv6
+[    1.202472] mip6: Mobile IPv6
+[    1.203027] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.222246] NET: Registered PF_PACKET protocol family
+[    1.222750] Bridge firewalling registered
+[    1.239483] l2tp_core: L2TP core driver, V2.0
+[    1.239538] 8021q: 802.1Q VLAN Support v1.8
+[    1.240142] sctp: Hash tables configured (bind 256/256)
+[    1.241739] Key type dns_resolver registered
+[    1.241853] Key type ceph registered
+[    1.243602] libceph: loaded (mon/osd proto 15/24)
+[    1.243767] openvswitch: Open vSwitch switching datapath
+[    1.255212] NET: Registered PF_VSOCK protocol family
+[    1.255381] mpls_gso: MPLS GSO support
+[    1.336603] registered taskstats version 1
+[    1.338240] Loading compiled-in X.509 certificates
+[    1.361398] Loaded X.509 cert 'Sidero Labs, Inc.: Build time throw-away kernel key: 53856af16568e2f427f61ef8daf5f25952a39ed3'
+[    1.477785] Demotion targets for Node 0: null
+[    1.478231] Key type .fscrypt registered
+[    1.478248] Key type fscrypt-provisioning registered
+[    1.489298] netconsole: network logging started
+[    1.750400] Freeing initrd memory: 100124K
+[    1.842255] clk: Not disabling unused clocks
+[    1.842334] PM: genpd: Not disabling unused power domains
+[    1.904576] Freeing unused kernel memory: 4160K
+[    1.937723] Checked W+X mappings: passed, no W+X pages found
+[    1.938080] Run /init as init process
+[    2.209656] [talos] [initramfs] TPM 2.0 device is not available
+[    2.210162] [talos] [initramfs] TPM 2.0 device is not available, skipping PCR extension
+[    2.210266] [talos] [initramfs] booting Talos v1.15.0
+[    2.210352] [talos] [initramfs] CPU: , 1 core(s), 1 thread(s) per core
+[    2.210488] [talos] [initramfs] mounting the rootfs
+[    2.222416] [talos] [initramfs] enabling system extension modules.dep 7.3.10-talos
+[    2.222515] [talos] [initramfs] enabling system extension qcs6490-npu-dsp 0.1.0
+[    2.225554] loop0: detected capacity change from 0 to 680
+[    2.232607] loop1: detected capacity change from 0 to 24112
+[    2.240796] loop2: detected capacity change from 0 to 160992
+[    2.323490] [talos] [initramfs] bind mounting /usr/lib/firmware
+[    2.325111] [talos] [initramfs] entering the rootfs
+[    2.325221] [talos] [initramfs] moving mounts to the new rootfs
+[    2.326413] [talos] [initramfs] changing working directory into /root
+[    2.326860] [talos] [initramfs] moving /root to /
+[    2.327738] [talos] [initramfs] changing root directory
+[    2.327925] [talos] [initramfs] cleaning up initramfs
+[    2.335865] [talos] [initramfs] selinux: loading policy
+[    2.351749] SELinux:  policy capability network_peer_controls=0
+[    2.351803] SELinux:  policy capability open_perms=1
+[    2.351811] SELinux:  policy capability extended_socket_class=1
+[    2.351816] SELinux:  policy capability always_check_network=0
+[    2.351823] SELinux:  policy capability cgroup_seclabel=1
+[    2.351828] SELinux:  policy capability nnp_nosuid_transition=1
+[    2.351834] SELinux:  policy capability genfs_seclabel_symlinks=1
+[    2.351840] SELinux:  policy capability ioctl_skip_cloexec=1
+[    2.351845] SELinux:  policy capability userspace_initial_context=1
+[    2.351851] SELinux:  policy capability netlink_xperm=0
+[    2.351858] SELinux:  policy capability netif_wildcard=0
+[    2.351864] SELinux:  policy capability genfs_seclabel_wildcard=0
+[    2.351870] SELinux:  policy capability functionfs_seclabel=0
+[    2.351875] SELinux:  policy capability memfd_class=1
+[    2.351881] SELinux:  policy capability bpf_token_perms=1
+[    2.359596] audit: type=1403 audit(1798662639.808:2): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[    2.383847] [talos] [initramfs] selinux: policy loaded
+[    2.384408] [talos] [initramfs] TPM 2.0 device is not available, skipping PCR extension
+[    2.384516] [talos] [initramfs] executing /sbin/init
+[    4.276532] [talos] machined logger initialized
+[    4.284289] [talos] platform information {"component": "early-startup", "mode": "metal"}
+[    4.284647] [talos] FIPS mode {"component": "early-startup", "enabled": false, "strict": false}
+[    4.292294] [talos] mounting "" to "/run" {"component": "early-startup"}
+[    4.297015] [talos] mounting "" to "/system" {"component": "early-startup"}
+[    4.298835] [talos] mounting "" to "/tmp" {"component": "early-startup"}
+[    4.309930] [talos] initializing cgroups {"component": "early-startup", "root": "/"}
+[    4.369528] [talos] early startup done {"component": "early-startup", "duration": "85.68576ms"}
+[    4.414920] [talos] initialize sequence: 8 phase(s)
+[    4.416170] [talos] phase systemRequirements (1/8): 1 tasks(s)
+[    4.418227] [talos] task enforceKSPPRequirements (1/1): starting
+[    4.428615] [talos] mounting "" to "/etc/cni" {"component": "controller-runtime"}
+[    4.430191] [talos] mounting "" to "/etc/kubernetes" {"component": "controller-runtime"}
+[    4.430677] [talos] composed writable /etc overlay, bound read-only at /etc {"component": "controller-runtime"}
+[    4.766405] [talos] mounted writable udev hwdb at /usr/lib/udev/hwdb.bin {"component": "controller-runtime"}
+[    4.793399] [talos] mounted extension service config tmpfs {"component": "controller-runtime", "target": "/system/overlays/extensions"}
+[    4.930470] [talos] TPM 2.0 device is not available, skipping PCR extension
+[    4.930980] [talos] TPM is ready for disk encryption operations (if available) {"component": "controller-runtime", "controller": "hardware.PCRStatusController"}
+[    5.137397] [talos] pids limit updated {"component": "controller-runtime", "controller": "runtime.WorkloadPidsController", "cgroup": "taloscontainers", "previous": "max", "limit": "15805", "capacity": 15905}
+[    5.138952] [talos] pids limit updated {"component": "controller-runtime", "controller": "runtime.WorkloadPidsController", "cgroup": "virtualmachines.partition", "previous": "max", "limit": "15805", "capacity": 15905}
+[    5.142485] [talos] pids limit updated {"component": "controller-runtime", "controller": "runtime.WorkloadPidsController", "cgroup": "system/extensions", "previous": "max", "limit": "15805", "capacity": 15905}
+[    5.183375] [talos] pre-created iptables-nft table 'mangle'/'KUBE-IPTABLES-HINT' {"component": "controller-runtime", "controller": "network.NfTablesChainController"}
+[    5.188501] [talos] nftables chains updated {"component": "controller-runtime", "controller": "network.NfTablesChainController", "chains": []}
+[    5.270857] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "hosts", "job": "reconcile", "busy": "515.712µs"}
+[    5.338493] [talos] setting time servers {"component": "controller-runtime", "controller": "network.TimeServerSpecController", "addresses": ["time.cloudflare.com"], "nts": true}
+[    5.346803] [talos] service[udevd](Starting): Starting service
+[    5.347576] [talos] service[udevd](Preparing): Running pre state
+[    5.652384] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "ssl/certs/ca-certificates.crt", "job": "reconcile", "busy": "380.438448ms"}
+[    5.691306] [talos] setting resolvers {"component": "controller-runtime", "controller": "network.ResolverSpecController", "resolvers": ["1.1.1.1", "8.8.8.8", "2606:4700:4700::1111", "2001:4860:4860::8888"], "search_domains": []}
+[    5.721608] [talos] setting time servers {"component": "controller-runtime", "controller": "network.TimeServerSpecController", "addresses": ["time.cloudflare.com"], "nts": true}
+[    5.728452] [talos] setting resolvers {"component": "controller-runtime", "controller": "network.ResolverSpecController", "resolvers": ["1.1.1.1", "8.8.8.8", "2606:4700:4700::1111", "2001:4860:4860::8888"], "search_domains": []}
+[    5.745094] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "hosts", "job": "reconcile", "busy": "15.256352ms"}
+[    5.843420] [talos] updated dns server nameservers {"component": "dns-resolve-cache", "addrs": ["1.1.1.1:53", "8.8.8.8:53", "[2606:4700:4700::1111]:53", "[2001:4860:4860::8888]:53"]}
+[    6.049321] [talos] service[udevd](Preparing): Creating service runner
+[    6.240258] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "ssl/certs/ca-certificates.crt", "job": "reconcile", "busy": "494.643744ms"}
+[    6.241167] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "cri/conf.d/cri.toml", "job": "reconcile", "busy": "275.936µs"}
+[    6.241540] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "cri/conf.d/base-spec.json", "job": "reconcile", "busy": "88.528µs"}
+[    6.241855] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "resolv.conf", "job": "reconcile", "busy": "122.32µs"}
+[    6.316608] [talos] assigned address {"component": "controller-runtime", "controller": "network.AddressSpecController", "address": "127.0.0.1/8", "link": "lo"}
+[    6.748572] [talos] service[udevd](Running): Process Process(["/sbin/systemd-udevd" "--resolve-names=never"]) started with PID 115
+[    6.919628] [talos] task enforceKSPPRequirements (1/1): done, 2.501648224s
+[    6.919993] [talos] phase systemRequirements (1/8): done, 2.504001104s
+[    6.920527] [talos] phase earlyServices (2/8): 7 tasks(s)
+[    6.920809] [talos] task startSandboxd (7/7): starting
+[    6.921265] [talos] service[sandboxd](Starting): Starting service
+[    6.921863] [talos] service[sandboxd](Waiting): Waiting for volumes /var/lib, /var/lib/cni, CRI, /var/run, /var/run/lock, /opt to be mounted
+[    6.923955] [talos] task startMachined (1/7): starting
+[    6.924210] [talos] task waitForUdevd (2/7): starting
+[    6.924420] [talos] task startApid (3/7): starting
+[    6.924563] [talos] task startAuditd (4/7): starting
+[    6.924728] [talos] task startSyslogd (5/7): starting
+[    6.924853] [talos] task startContainerd (6/7): starting
+[    6.925042] [talos] task startSandboxd (7/7): done, 4.242688ms
+[    6.925346] [talos] service[machined](Starting): Starting service
+[    6.925449] [talos] service[machined](Preparing): Running pre state
+[    6.925530] [talos] service[machined](Preparing): Creating service runner
+[    6.926435] [talos] service[apid](Starting): Starting service
+[    6.926897] [talos] service[apid](Waiting): Waiting for service "containerd" to be "up", api certificates, config to be ready
+[    6.928692] [talos] service[machined](Running): Service started as goroutine
+[    6.943009] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "resolv.conf", "job": "reconcile", "busy": "388.763488ms"}
+[    6.948531] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "cri/conf.d/cri.toml", "job": "reconcile", "busy": "4.575008ms"}
+[    6.951062] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "cri/conf.d/base-spec.json", "job": "reconcile", "busy": "2.169552ms"}
+[    7.167509] [talos] service[containerd](Starting): Starting service
+[    7.167821] [talos] service[containerd](Preparing): Running pre state
+[    7.167934] [talos] service[containerd](Preparing): Creating service runner
+[    7.168420] [talos] task startApid (3/7): done, 29.938592ms
+[    7.168509] [talos] service[machined](Running): Health check successful
+[    7.168904] [talos] task startMachined (1/7): done, 244.961152ms
+[    7.170537] [talos] service[auditd](Starting): Starting service
+[    7.170665] [talos] service[auditd](Preparing): Running pre state
+[    7.170751] [talos] service[auditd](Preparing): Creating service runner
+[    7.172816] [talos] task startAuditd (4/7): done, 248.24544ms
+[    7.173291] [talos] service[auditd](Running): Service started as goroutine
+[    7.176132] [talos] service[syslogd](Starting): Starting service
+[    7.176481] [talos] service[syslogd](Waiting): Waiting for service "machined" to be "up"
+[    7.188961] [talos] task startSyslogd (5/7): done, 264.166656ms
+[    7.190690] [talos] service[syslogd](Preparing): Running pre state
+[    7.190875] [talos] service[syslogd](Preparing): Creating service runner
+[    7.205074] [talos] service[syslogd](Running): Service started as goroutine
+[    7.280159] [talos] service[auditd](Running): Health check successful
+[    7.437935] audit: type=1305 audit(1798662644.884:3): op=set audit_rate_limit=4096 old=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 res=1
+[    7.513961] [talos] service[syslogd](Running): Health check successful
+[    7.568485] audit: type=1305 audit(1798662645.016:4): op=set audit_backlog_limit=8192 old=64 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 res=1
+[    7.737878] [talos] service[containerd](Running): Process Process(["/bin/containerd" "--address" "/system/run/containerd/containerd.sock" "--state" "/system/run/containerd" "--root" "/system/var/lib/containerd"]) started with PID 155
+[    7.929231] [talos] service[apid](Waiting): Waiting for service "containerd" to be "up", config to be ready
+[    8.961788] [talos] controller failed {"component": "controller-runtime", "controller": "storage.StoragePoolController", "error": "error getting system information: resource SystemInformations.hardware.talos.dev(hardware/systeminformation@undefined) doesn't exist"}
+[    9.558696] [talos] service[containerd](Running): Health check successful
+[    9.571828] [talos] task startContainerd (6/7): done, 2.646915936s
+[    9.928424] [talos] service[apid](Waiting): Waiting for config to be ready
+[   10.563032] [talos] controller failed {"component": "controller-runtime", "controller": "storage.StoragePoolController", "error": "error getting system information: resource SystemInformations.hardware.talos.dev(hardware/systeminformation@undefined) doesn't exist"}
+[   12.735538] virtio_pci_modern_dev: module verification failed: signature and/or required key missing - tainting kernel
+[   12.833563] BPF: [226710] FUNC  
+[   12.833689] BPF: type_id=220651
+[   12.833711] BPF:  
+[   12.833720] BPF: Invalid name
+[   12.833724] BPF: 
+[   12.833759] failed to validate module [virtio_mmio] BTF: -22
+[   12.868533] BPF: [226713] FUNC  
+[   12.868593] BPF: type_id=220653
+[   12.868599] BPF:  
+[   12.868602] BPF: Invalid name
+[   12.868605] BPF: 
+[   12.868617] failed to validate module [virtio_pci_modern_dev] BTF: -22
+[   12.891574] BPF: [226710] FUNC  
+[   12.891622] BPF: type_id=220651
+[   12.891627] BPF:  
+[   12.891630] BPF: Invalid name
+[   12.891633] BPF: 
+[   12.891643] failed to validate module [virtio_mmio] BTF: -22
+[   12.972238] BPF: [226710] FUNC  
+[   12.972283] BPF: type_id=220651
+[   12.972288] BPF:  
+[   12.972291] BPF: Invalid name
+[   12.972294] BPF: 
+[   12.972302] failed to validate module [virtio_mmio] BTF: -22
+[   13.080313] BPF: [226710] FUNC  
+[   13.080356] BPF: type_id=220651
+[   13.080361] BPF:  
+[   13.080364] BPF: Invalid name
+[   13.080367] BPF: 
+[   13.080373] failed to validate module [virtio_mmio] BTF: -22
+[   13.175848] BPF: [226710] FUNC  
+[   13.175903] BPF: type_id=220651
+[   13.175909] BPF:  
+[   13.175912] BPF: Invalid name
+[   13.175915] BPF: 
+[   13.175922] failed to validate module [virtio_mmio] BTF: -22
+[   13.278877] BPF: [226710] FUNC  
+[   13.278931] BPF: type_id=220651
+[   13.278936] BPF:  
+[   13.278939] BPF: Invalid name
+[   13.278942] BPF: 
+[   13.278949] failed to validate module [virtio_mmio] BTF: -22
+[   13.356154] BPF: [226710] FUNC  
+[   13.356214] BPF: type_id=220651
+[   13.356221] BPF:  
+[   13.356224] BPF: Invalid name
+[   13.356228] BPF: 
+[   13.356235] failed to validate module [virtio_mmio] BTF: -22
+[   13.487753] BPF: [226710] FUNC  
+[   13.487826] BPF: type_id=220651
+[   13.487833] BPF:  
+[   13.487836] BPF: Invalid name
+[   13.487840] BPF: 
+[   13.487848] failed to validate module [virtio_mmio] BTF: -22
+[   15.939215] [talos] controller failed {"component": "controller-runtime", "controller": "storage.StoragePoolController", "error": "error getting system information: resource SystemInformations.hardware.talos.dev(hardware/systeminformation@undefined) doesn't exist"}
+[   19.615165] [talos] controller failed {"component": "controller-runtime", "controller": "storage.StoragePoolController", "error": "error getting system information: resource SystemInformations.hardware.talos.dev(hardware/systeminformation@undefined) doesn't exist"}
+[   30.059027] [talos] controller failed {"component": "controller-runtime", "controller": "storage.StoragePoolController", "error": "error getting system information: resource SystemInformations.hardware.talos.dev(hardware/systeminformation@undefined) doesn't exist"}
+[   44.212331] [talos] service[udevd](Running): Health check successful
+[   44.212986] [talos] task waitForUdevd (2/7): done, 37.288731136s
+[   44.213202] [talos] phase earlyServices (2/8): done, 37.292699664s
+[   44.213300] [talos] phase meta (3/8): 1 tasks(s)
+[   44.213493] [talos] task reloadMeta (1/1): starting
+[   44.512507] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   44.513900] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   44.517032] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   44.517993] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   44.518861] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   44.541337] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   44.542153] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   44.542755] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   44.544555] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   44.545247] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   44.856500] [talos] controller failed {"component": "controller-runtime", "controller": "storage.StoragePoolController", "error": "error getting system information: resource SystemInformations.hardware.talos.dev(hardware/systeminformation@undefined) doesn't exist"}
+[   45.431757] [talos] storage devices settled {"component": "controller-runtime", "controller": "block.DiscoveredVolumesStatusController", "duration": "1.042581184s", "devices": 135}
+[   45.588929] [talos] boot disk can't be determined, system volumes are located on any disk {"component": "controller-runtime", "controller": "block.BootDiskController", "reason": "boot partition is not known"}
+[   45.590513] [talos] volume status {"component": "controller-runtime", "controller": "block.VolumeManagerController", "volume": "META", "phase": "waiting -> missing"}
+[   45.595373] [talos] volume status {"component": "controller-runtime", "controller": "block.VolumeManagerController", "volume": "STATE", "phase": "waiting -> missing"}
+[   45.596512] [talos] task reloadMeta (1/1): done, 1.38299728s
+[   45.596704] [talos] phase meta (3/8): done, 1.383410976s
+[   45.597005] [talos] phase dashboard (5/8): 1 tasks(s)
+[   45.597164] [talos] task startDashboard (1/1): starting
+[   45.597447] [talos] service[dashboard](Starting): Starting service
+[   45.597770] [talos] service[dashboard](Waiting): Waiting for service "machined" to be "up", file "/system/run/machined/machine.sock" to exist
+[   45.619817] [talos] task startDashboard (1/1): done, 22.540112ms
+[   45.620191] [talos] phase dashboard (5/8): done, 23.167888ms
+[   45.621076] [talos] phase config (8/8): 1 tasks(s)
+[   45.621244] [talos] task loadConfig (1/1): starting
+[   45.621944] [talos] service[dashboard](Preparing): Running pre state
+[   45.657777] [talos] downloading config {"component": "controller-runtime", "controller": "config.AcquireController", "platform": "metal"}
+[   45.658083] [talos] entering maintenance service {"component": "controller-runtime", "controller": "config.AcquireController"}
+[   45.665522] [talos] server certificate issued {"component": "controller-runtime", "controller": "runtime.MaintenanceServiceInformController", "fingerprint": "BN4IH/We9bjElg8advPVi867hy4awsLoW5dHfi06Hlg="}
+[   45.671685] [talos] service[apid](Preparing): Running pre state
+[   45.677944] [talos] service[apid](Preparing): Creating service runner
+[   45.768093] [talos] service[dashboard](Preparing): Creating service runner
+[   45.864596] [talos] service[dashboard](Running): Process Process(["/sbin/dashboard"]) started with PID 449
+[   48.973030] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   49.642944] [talos] controller failed {"component": "controller-runtime", "controller": "hardware.SystemInfoController", "error": "failed to open stream: open /dev/mem: no such file or directory"}
+[   49.985716] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   49.986472] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   49.990588] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   49.996157] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   49.996397] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   50.005321] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   50.006023] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   50.006699] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   50.025470] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   50.025956] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   50.074935] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   50.132684] [talos] service[apid](Running): Started task apid (PID 484) for container apid
+[   51.115791] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   52.125432] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   52.712877] [talos] controller failed {"component": "controller-runtime", "controller": "hardware.SystemInfoController", "error": "failed to open stream: open /dev/mem: no such file or directory"}
+[   53.142590] [talos] service[apid](Running): Health check successful
+[   53.157834] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   54.169686] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   55.178981] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   55.181618] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   55.182660] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   55.183973] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   55.184154] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   55.186028] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   55.186623] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   55.188096] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   55.188634] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   55.188780] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   55.199368] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   56.209939] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   57.220667] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   58.002585] [talos] controller failed {"component": "controller-runtime", "controller": "hardware.SystemInfoController", "error": "failed to open stream: open /dev/mem: no such file or directory"}
+[   58.230029] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   59.240118] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   60.246722] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   60.248113] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   60.248908] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   60.249722] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   60.249911] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   60.252845] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   60.253568] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   60.254152] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   60.254702] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   60.254859] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   60.265672] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   61.289095] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   62.308500] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   63.344939] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   64.364555] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   65.168479] [talos] controller failed {"component": "controller-runtime", "controller": "hardware.SystemInfoController", "error": "failed to open stream: open /dev/mem: no such file or directory"}
+[   65.380155] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   65.380943] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   65.381734] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   65.382354] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   65.387492] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   65.390777] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   65.395335] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   65.396262] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   65.396972] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   65.397159] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   65.426372] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   66.506506] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   66.916257] [talos] controller failed {"component": "controller-runtime", "controller": "storage.StoragePoolController", "error": "error getting system information: resource SystemInformations.hardware.talos.dev(hardware/systeminformation@undefined) doesn't exist"}
+[   67.514475] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   68.526731] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   69.535823] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   70.542746] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   70.543987] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   70.544848] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   70.545507] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   70.545736] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   70.548252] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   70.548750] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   70.549354] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   70.550185] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   70.550335] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   70.562442] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   71.573101] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   71.716416] [talos] controller failed {"component": "controller-runtime", "controller": "hardware.SystemInfoController", "error": "failed to open stream: open /dev/mem: no such file or directory"}
+[   72.581720] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   73.605731] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   74.615833] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   75.626367] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   75.627741] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   75.628660] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   75.629305] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   75.629514] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   75.632196] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   75.632715] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   75.633252] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   75.633779] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   75.633929] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   75.648304] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   76.658593] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   77.668896] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   78.680240] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   79.689821] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   80.367469] [talos] controller failed {"component": "controller-runtime", "controller": "hardware.SystemInfoController", "error": "failed to open stream: open /dev/mem: no such file or directory"}
+[   80.696456] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   80.697176] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   80.697911] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   80.698512] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   80.698696] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   80.701600] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   80.702101] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   80.702661] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   80.704037] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   80.704461] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   80.716338] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   81.727490] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   82.735661] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   83.746012] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   84.757623] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   85.763780] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   85.764517] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   85.765238] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   85.770567] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   85.770823] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   85.775390] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   85.775990] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   85.776587] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   85.777111] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   85.777258] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   85.798422] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   86.818598] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   87.852563] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   88.877935] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   89.901662] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   90.909799] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   90.910525] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   90.912052] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   90.913013] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   90.913186] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   90.914790] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   90.916228] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   90.916835] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   90.917373] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   90.917519] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   90.930759] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   91.946156] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   92.955875] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   93.963604] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   94.490662] [talos] controller failed {"component": "controller-runtime", "controller": "storage.StoragePoolController", "error": "error getting system information: resource SystemInformations.hardware.talos.dev(hardware/systeminformation@undefined) doesn't exist"}
+[   94.972824] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   95.983817] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   95.986110] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   95.988722] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   95.990147] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   95.990324] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   95.996203] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[   95.997710] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[   96.001068] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[   96.001734] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   96.001897] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[   96.025406] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   97.033863] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   98.043826] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[   99.053322] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  100.063423] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  101.069180] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  101.069893] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  101.070582] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  101.071950] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  101.072145] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  101.073946] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  101.074412] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  101.074927] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  101.076541] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  101.076718] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  101.088418] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  102.097696] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  103.107886] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  104.116264] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  105.126799] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  106.134235] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  106.137057] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  106.138696] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  106.140129] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  106.140317] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  106.142182] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  106.142656] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  106.144155] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  106.144695] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  106.144844] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  106.157205] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  106.280551] [talos] controller failed {"component": "controller-runtime", "controller": "hardware.SystemInfoController", "error": "failed to open stream: open /dev/mem: no such file or directory"}
+[  107.168424] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  108.186015] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  109.194774] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  110.205453] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  111.210659] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  111.212144] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  111.213120] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  111.213785] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  111.213958] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  111.216400] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  111.216961] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  111.217523] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  111.218045] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  111.218187] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  111.225924] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  112.237214] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  113.246536] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  114.261604] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  115.269844] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  116.284770] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  116.285648] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  116.286482] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  116.299684] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  116.300343] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  116.301136] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  116.301789] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  116.301986] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  116.306757] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  116.311331] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  116.325652] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  117.346123] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  118.362889] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  119.390922] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  120.405038] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  121.410902] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  121.412153] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  121.412956] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  121.413596] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  121.413814] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  121.416984] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  121.417780] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  121.418793] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  121.420527] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  121.420725] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  121.429904] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  122.437975] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  123.460505] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  124.470403] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  125.481005] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  126.502940] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  126.510120] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  126.513270] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  126.513825] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  126.514439] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  126.514967] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  126.516456] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  126.521639] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  126.522203] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  126.522350] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  126.552040] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  127.561594] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  128.570821] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  129.583036] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  130.595703] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  131.604630] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  131.605473] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  131.606366] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  131.607978] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  131.608192] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  131.609673] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  131.610188] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  131.610737] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  131.612629] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  131.612803] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  131.626476] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  132.638212] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  133.647329] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  134.658507] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  135.667551] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  135.862741] [talos] controller failed {"component": "controller-runtime", "controller": "storage.StoragePoolController", "error": "error getting system information: resource SystemInformations.hardware.talos.dev(hardware/systeminformation@undefined) doesn't exist"}
+[  136.680839] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  136.681559] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  136.682267] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  136.682857] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  136.683025] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  136.685535] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  136.686030] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  136.686564] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  136.687935] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  136.688100] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  136.697532] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  137.705474] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  138.714050] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  139.726489] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  140.734345] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  141.740469] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  141.741237] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  141.742015] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  141.742690] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  141.742866] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  141.746148] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  141.746704] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  141.748036] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  141.748654] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  141.748811] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  141.761881] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  142.775608] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  143.804924] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  144.848296] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  145.882185] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  146.889063] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  146.889887] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  146.890656] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  146.892659] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  146.892937] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  146.897424] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  146.898216] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  146.899800] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  146.900632] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  146.900837] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  146.916679] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  147.926776] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}
+[  148.921532] [talos] controller failed {"component": "controller-runtime", "controller": "hardware.SystemInfoController", "error": "failed to open stream: open /dev/mem: no such file or directory"}
+[  148.938016] [talos] time query error {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com", "error": "NTS session for time.cloudflare.com: key exchange: connection error: dial tcp: lookup time.cloudflare.com on 127.0.0.53:53: server misbehaving"}

@@ -1,0 +1,21 @@
+--- a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
++++ b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
+@@ -187,6 +187,7 @@
+ 		};
+ 
+ 		adsp_rpc_remote_heap_mem: adsp-rpc-remote-heap@c6500000 {
++			compatible = "shared-dma-pool";
+ 			reg = <0x00 0xc6500000 0x00 0x800000>;
+ 			no-map;
+ 			phandle = <0x13e>;
+@@ -4384,6 +4385,10 @@
+ 					qcom,glink-channels = "fastrpcglink-apps-dsp";
+ 					label = "cdsp";
+ 					qcom,non-secure-domain;
++					/* DSP remote heap. 0x13e = adsp-rpc-remote-heap@c6500000.
++					 * Firmware wires only ADSP; without this CDSP FastRPC
++					 * sessions fail to create (0x80000600). */
++					memory-region = <0x13e>;
+ 					#address-cells = <0x01>;
+ 					#size-cells = <0x00>;
+ 

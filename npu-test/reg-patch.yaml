@@ -1,0 +1,7 @@
+# Trust the LAN test registry (plain HTTP) so the node can pull the NPU test image.
+machine:
+  registries:
+    mirrors:
+      "192.168.1.217:5006":
+        endpoints:
+          - http://192.168.1.217:5006

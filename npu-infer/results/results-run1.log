@@ -1,0 +1,7 @@
+=== loader resolves libcdsprpc.so? ===
+	libcdsprpc.so.1 (libc6,AArch64) => /usr/local/lib/libcdsprpc.so.1
+	libadsprpc.so.1 (libc6,AArch64) => /usr/local/lib/libadsprpc.so.1
+	libadsprpc.so (libc6,AArch64) => /usr/local/lib/libadsprpc.so
+=== run ResNet50 on HTP ===
+/run.sh: 6: ./qnn-net-run: Permission denied
+qnn-net-run exit=126

@@ -1,0 +1,25 @@
+# Local build trees, caches, and working copies.
+/work/
+/upstream/
+/dist/
+/notes.md
+
+# This rootfs is populated by scripts/40-build-extension.sh from downloaded
+# firmware and freshly built kernel modules. Do not commit it.
+/extension/*/rootfs/
+
+# The ResNet50/QNN sample is fetched by npu-infer/Dockerfile from ModelScope.
+/npu-infer/resnet50_qairt/
+/npu-infer/build.log
+
+# Local editor/OS noise.
+.DS_Store
+*.swp
+*.swo
+
+# Local cluster credentials and machine configs.
+*controlplane.yaml
+*talosconfig
+*kubeconfig
+*.key
+*.pem

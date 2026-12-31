@@ -1,0 +1,27 @@
+=== SoC seen by QNN ===
+498
+=== qnn-net-run (HTP) ===
+qnn-net-run pid:29
+qnn-net-run build version: v2.37.1.250807093845_124904
+qnn-net-run log level is : QNN_LOG_LEVEL_ERROR
+ <W> Initializing HtpProvider
+Processing inference input(s):
+../data/test/crop/ILSVRC2012_val_00003441.raw
+../data/test/crop/ILSVRC2012_val_00008465.raw
+../data/test/crop/ILSVRC2012_val_00010218.raw
+../data/test/crop/ILSVRC2012_val_00044076.raw
+     2.1ms [ ERROR ]  <E> Failed to create transport for device, error: 4000
+
+     2.1ms [ ERROR ]  <E> Failed to load skel, error: 4000
+
+     2.1ms [ ERROR ]  <E> Transport layer setup failed: 14001
+
+     2.1ms [ ERROR ]  <E> Failed to parse default platform info: 14001
+
+     2.1ms [ ERROR ]  <E> Failed to load default platform info: 14001
+
+     2.1ms [ ERROR ]  <E> Failed to parse platform config: 14001
+
+Device Creation failure
+ <W> Backend 1 free cleanup called during process exit
+qnn-net-run exit=11

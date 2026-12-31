@@ -1,0 +1,32 @@
+--- a/drivers/firmware/efi/efi.c
++++ b/drivers/firmware/efi/efi.c
+@@ -466,11 +466,24 @@
+ 		goto err_unregister;
+ 	}
+ 
+-	/* and the standard mountpoint for efivarfs */
+-	error = sysfs_create_mount_point(efi_kobj, "efivars");
+-	if (error) {
+-		pr_err("efivars: Subsystem registration failed.\n");
+-		goto err_remove_group;
++	/*
++	 * Only expose the efivarfs mountpoint when variable services are
++	 * actually usable. Some Qualcomm UEFI firmware boots via EFI without
++	 * an RT Properties Table (so the runtime mask claims everything is
++	 * supported) yet returns EFI_UNSUPPORTED from GetNextVariableName.
++	 * generic_ops_register() probes for that and skips registration, so
++	 * efivarfs cannot be mounted (-EOPNOTSUPP) -- but this mountpoint
++	 * would still advertise it. User space (e.g. Talos init) treats the
++	 * directory's existence as "efivarfs is mountable" and aborts boot
++	 * when the mount fails, so gate on the registered ops instead.
++	 */
++	if (efivar_is_available()) {
++		/* and the standard mountpoint for efivarfs */
++		error = sysfs_create_mount_point(efi_kobj, "efivars");
++		if (error) {
++			pr_err("efivars: Subsystem registration failed.\n");
++			goto err_remove_group;
++		}
+ 	}
+ 
+ 	if (efi_enabled(EFI_DBG) && efi_enabled(EFI_PRESERVE_BS_REGIONS))
